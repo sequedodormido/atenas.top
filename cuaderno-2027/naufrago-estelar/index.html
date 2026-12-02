@@ -344,18 +344,18 @@
     const releaseTime = new Date(audio.dataset.release || defaultRelease).getTime();
     const previewSeconds=Number(audio.dataset.preview || 40);
     const isPreview=Date.now()<releaseTime;
-    let previewStopped=false;
     if(isPreview){
-      audio.addEventListener("timeupdate",()=>{
-        if(audio.currentTime>=previewSeconds && !previewStopped){
-          previewStopped=true;
+      const enforcePreviewLimit=()=>{
+        if(audio.currentTime>=previewSeconds){
           audio.pause();
           audio.currentTime=previewSeconds;
         }
-      });
+      };
+      audio.addEventListener("timeupdate",enforcePreviewLimit);
       audio.addEventListener("seeking",()=>{
         if(audio.currentTime>previewSeconds) audio.currentTime=previewSeconds;
       });
+      audio.addEventListener("play",enforcePreviewLimit);
       audio.addEventListener("loadedmetadata",()=>{
         const duration=player.querySelector(".audio-duration");
         if(duration) duration.textContent="0:40";
