@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Náufrago Estelar | Cuaderno 2027 · Atenas</title>
+  <meta name="description" content="Un viajero desorbitado acaba en un bar, lejos de casa. Una historia sobre la soledad, la búsqueda y el amor como lugar al que regresar.">
+  <meta name="author" content="Atenas">
+  <meta name="theme-color" content="#11100f">
+  <link rel="canonical" href="https://atenas.top/cuaderno-2027/naufrago-estelar/">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --background: #11100f;
+      --cream: #eeeae3;
+      --secondary: #bdb6ad;
+      --muted: #77716a;
+      --line: rgba(238, 234, 227, .14);
+      --copper: #bd765c;
+    }
+    html { scroll-behavior: smooth; }
+    body { min-height: 100vh; background: var(--background); color: var(--cream); font-family: 'JetBrains Mono', monospace; }
+    a { color: inherit; }
+    header {
+      width: 100%; min-height: 96px; padding: 20px 7%; display: grid;
+      grid-template-columns: auto 1fr auto; align-items: center; gap: 35px;
+      background: var(--background); border-bottom: 1px solid var(--line);
+    }
+    .brand-name { display: inline-block; padding: 9px 12px; margin: -9px -12px; color: var(--cream); font-size: 17px; font-weight: 600; letter-spacing: 3px; text-decoration: none; white-space: nowrap; }
+    .menu { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: clamp(15px, 2.5vw, 34px); }
+    .menu-item { color: var(--secondary); font-size: 10px; font-weight: 500; letter-spacing: 1.7px; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
+    .menu-item:hover, .menu-item:focus-visible { color: var(--secondary); opacity: .72; }
+    .menu-item.current { color: var(--cream); }
+    .language { background: transparent; color: var(--cream); border: 1px solid rgba(238,234,227,.32); padding: 9px 14px; font-family: inherit; font-size: 10px; letter-spacing: 1.7px; cursor: pointer; transition: opacity .25s ease; }
+    .language:hover, .language:focus-visible { color: var(--cream); border-color: rgba(238,234,227,.32); opacity: .72; }
+    main { width: min(100% - 14%, 1100px); margin: 0 auto; padding: clamp(35px, 4vw, 55px) 0 90px; }
+    .back { display: inline-block; color: var(--muted); font-size: 10px; letter-spacing: 1.5px; text-decoration: none; text-transform: uppercase; margin-bottom: 30px; }
+    .back:hover { color: var(--muted); opacity: .72; }
+    .story-top { display: grid; grid-template-columns: minmax(250px, .82fr) minmax(0, 1.18fr); align-items: center; gap: clamp(35px, 7vw, 85px); }
+    .cover { display: block; width: 100%; max-height: 620px; aspect-ratio: 4 / 5; object-fit: cover; }
+    .eyebrow { color: var(--muted); font-size: 10px; letter-spacing: 2px; line-height: 1.8; margin-bottom: 25px; }
+    h1 { max-width: 650px; color: var(--cream); font-size: clamp(30px, 4vw, 48px); font-weight: 400; letter-spacing: -1.5px; line-height: 1.16; }
+    .dek { margin-top: 28px; max-width: 540px; color: var(--secondary); font-size: clamp(14px, 1.5vw, 17px); line-height: 1.9; }
+    .article {
+      width: min(100%, 780px);
+      margin: clamp(55px, 7vw, 85px) auto 0;
+    }
+    .article p {
+      color: var(--secondary);
+      font-size: 21px;
+      line-height: 1.6;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+    .article p + p { margin-top: 23px; }
+    .article .emphasis {
+      margin: 35px 0 0;
+      padding: 0;
+      border: 0;
+      color: var(--cream);
+      font-size: 21px;
+      line-height: 1.6;
+      text-align: justify;
+    }
+    .article .final-line {
+      margin-top: 23px;
+      color: var(--cream);
+      font-size: 21px;
+      line-height: 1.6;
+      text-align: justify;
+    }
+    .listen { margin-top: 45px; padding-top: 0; border: 0; text-align: center; }
+    .audio-player { display:flex; align-items:center; gap:17px; width:min(100%,560px); margin:0 auto 22px; }
+    .audio-play { flex:0 0 42px; width:42px; height:42px; border:1px solid var(--muted); border-radius:50%; background:transparent; color:var(--cream); cursor:pointer; display:grid; place-items:center; font-size:13px; padding:0; }
+    .audio-play:hover { border-color:var(--cream); }
+    .audio-play.is-playing .play-symbol { display:block; width:12px; height:14px; background:linear-gradient(to right, var(--cream) 0 4px, transparent 4px 8px, var(--cream) 8px 12px); }
+    .audio-track { flex:1; min-width:0; }
+    .audio-progress { height:2px; background:var(--muted); position:relative; cursor:pointer; outline:none; }
+    .audio-progress::before { content:""; display:block; width:var(--progress,0%); height:2px; background:var(--cream); }
+    .audio-progress:focus-visible { outline:1px solid var(--cream); outline-offset:5px; }
+    .audio-times { display:flex; justify-content:space-between; margin-top:8px; color:var(--muted); font-size:10px; letter-spacing:.04em; }
+    .audio-player audio { display:none; }
+    .player-row { display:flex; align-items:center; justify-content:center; gap:22px; width:min(100%,780px); margin:0 auto 22px; }
+    .release-notes { display:block; width:100%; text-align:center; }
+    .release-note { display:block; position:relative; clear:both; width:100%; color:var(--muted); font-size:9px; letter-spacing:1px; line-height:1.7; text-align:center; margin:-12px auto 16px; }
+    .listen-label { color: var(--muted); font-size: 10px; letter-spacing: 2px; margin-bottom: 23px; }
+    .listen-link { display: inline-block; padding: 14px 22px; border: 1px solid rgba(238,234,227,.4); color: var(--cream); font-size: 10px; letter-spacing: 1.8px; text-decoration: none; text-transform: uppercase; transition: opacity .25s ease; }
+    .listen-link:hover, .listen-link:focus-visible { border-color: rgba(238,234,227,.4); color: var(--cream); opacity: .72; }
+
+    .listen-actions { display:flex; justify-content:center; align-items:center; gap:12px; flex-wrap:wrap; }
+    .listen-link { margin:0; }
+    .lyrics { width:min(100%,780px); margin:42px auto 0; text-align:center; }
+    .lyrics details { border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .lyrics summary { list-style:none; cursor:pointer; padding:19px 0; color:var(--cream); font-size:10px; letter-spacing:1.8px; text-align:center; }
+    .lyrics summary::-webkit-details-marker { display:none; }
+    .lyrics summary::after { content:"＋"; color:var(--muted); margin-left:12px; }
+    .lyrics details[open] summary::after { content:"−"; }
+    .lyrics-content { padding:8px 0 30px; }
+    .lyrics-content p { color:var(--secondary); font-size:16px; line-height:1.8; margin:0 0 19px; text-align:center; }
+    .lyrics-content .translation { display:inline-block; color:var(--muted); font-size:14px; font-style:italic; }
+    @media(max-width:520px){ .lyrics-content p{font-size:15px;} .lyrics-content .translation{font-size:13px;} }
+    footer { min-height: 90px; padding: 22px 8%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; letter-spacing: 1px; text-align: center; }
+    .footer-note { color: var(--muted); font-size: 9px; letter-spacing: .3px; }
+    .english { display: none; }
+    body.lang-en .spanish { display: none !important; }
+    body.lang-en .english { display: revert; }
+    @media (max-width: 800px) {
+      header { grid-template-columns: 1fr auto; gap: 18px; padding: 19px 7% 16px; }
+      .brand-name { font-size: 16px; }
+      .menu { grid-column: 1 / -1; grid-row: 2; justify-content: center; gap: 14px 20px; }
+      .menu-item { font-size: 9px; letter-spacing: 1.3px; }
+      .language { grid-column: 2; grid-row: 1; }
+      main { width: 86%; padding-top: 35px; }
+      .back { margin-bottom: 35px; }
+      .story-top { grid-template-columns: minmax(0, 1fr); gap: 35px; }
+      .cover { width: min(100%, 420px); max-height: none; margin: 0 auto; }
+      .story-heading { max-width: 650px; }
+      .article { margin-top: 55px; }
+      .article p, .article .emphasis, .article .final-line { font-size: 20px; }
+    }
+    @media (max-width: 520px) {
+      .article p, .article .emphasis, .article .final-line { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand-name" href="../../" aria-label="Atenas, inicio">ATENAS</a>
+    <nav class="menu" aria-label="Menú principal">
+      <a class="menu-item spanish" href="../../#musica">Música</a>
+      <a class="menu-item english" href="../../#musica">Music</a>
+      <a class="menu-item spanish" href="../../#discos">Discos</a>
+      <a class="menu-item english" href="../../#discos">Records</a>
+      <a class="menu-item spanish" href="../../#actuaciones">En directo</a>
+      <a class="menu-item english" href="../../#actuaciones">Live shows</a>
+      <a class="menu-item spanish" href="../../#sobre">Sobre Atenas</a>
+      <a class="menu-item english" href="../../#sobre">About</a>
+      <a class="menu-item spanish current" href="../">Cuaderno 2027</a>
+      <a class="menu-item english current" href="../">Notebook 2027</a>
+      <a class="menu-item spanish" href="../../#contacto">Contacto</a>
+      <a class="menu-item english" href="../../#contacto">Contact</a>
+    </nav>
+    <button class="language" type="button" onclick="toggleLanguage()">ENGLISH</button>
+  </header>
+
+  <main>
+    <div class="spanish">
+      <a class="back" href="../">← Volver al cuaderno</a>
+      <section class="story-top">
+        <img class="cover" src="../../naufrago.jpg" alt="Ilustración de Náufrago Estelar">
+        <div class="story-heading">
+          <p class="eyebrow">ATENAS · CUADERNO 2027 · PÁGINA 03</p>
+          <h1>Náufrago Estelar</h1>
+          <p class="dek">Seguir cumpliendo con todo mientras por dentro todo se viene abajo</p>
+          <div class="rule"></div>
+        </div>
+      </section>
+
+            <article class="article">
+        <p>Hay viajes que terminan muy lejos del lugar al que uno quería llegar. A veces basta una desviación, una pérdida de rumbo, para acabar en una esquina cualquiera, bajo la luz cansada de un bar.</p>
+        <p>El viajero de esta historia viene de muy lejos. Lleva polvo de luna en los bolsillos y fragmentos de mundos que nadie ha visto. Sin embargo, no hay nada heroico en su llegada. Está solo, sin abrigo y sin energía para despegar. El espacio queda atrás y, delante, solo encuentra un planeta en el que no consigue sentirse en casa.</p>
+        <p>Quizá por eso empieza a preguntarse qué hay al otro lado. Si existe algo más allá de lo que conocemos, si la niebla se despejará al final de la escalera o si la hierba será realmente más verde al otro lado de la ladera. O si, después de tanto buscar, no hay nada fuera de esa pecera emocional en la que vivimos.</p>
+        <p>La canción juega con esa distancia entre el universo inmenso y el pequeño mundo interior en el que a veces nos quedamos atrapados. El náufrago parece venir de las estrellas, pero su desconcierto es profundamente humano. No encuentra señales, no sabe dónde aterrizar y lanza mensajes al vacío sin estar seguro de que alguien pueda recibirlos.</p>
+        <p>Y entonces aparece una posibilidad mucho más sencilla que todas las respuestas que ha estado buscando: quizá no haya que encontrar otro planeta, ni escapar de esta pecera, ni descubrir qué existe al final de la escalera. Quizá el único lugar en el que quiera quedarse sea junto a alguien.</p>
+        <p>En medio de todas las preguntas sobre la vida, la muerte y lo que pueda existir más allá, el amor aparece como una forma de hogar. No como una solución definitiva, sino como ese lugar pequeño y concreto al que uno desea volver cuando todo lo demás resulta extraño.</p>
+        <p>«Náufrago Estelar» habla de sentirse fuera de órbita, de no encontrar sitio en el mundo que tenemos delante y de buscar una señal en mitad de la soledad. Pero también deja abierta una pregunta: ¿y si aquello que buscamos tan lejos estuviera, en realidad, mucho más cerca?</p>
+        <p class="emphasis">Quizás la respuesta no llegue jamás.</p>
+        <p class="final-line">Y tu amor sea el único lugar que quiera habitar.</p>
+      </article>
+
+      <section class="listen">
+        <p class="listen-label">ESCUCHAR LA CANCIÓN</p>
+        <div class="release-notes">
+          <p class="release-note spanish" data-release-note>CANCIÓN COMPLETA A PARTIR DEL 11 DE DICIEMBRE</p>
+          <p class="release-note english" data-release-note>FULL SONG AVAILABLE FROM DECEMBER 11</p>
+        </div>
+        <div class="player-row">
+        <div class="audio-player" data-audio-player>
+          <button class="audio-play" type="button" aria-label="Reproducir"><span class="play-symbol" aria-hidden="true">▶</span></button>
+          <div class="audio-track">
+            <div class="audio-progress" role="slider" aria-label="Progreso de reproducción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"></div>
+            <div class="audio-times"><span class="audio-current">0:00</span><span class="audio-duration">0:00</span></div>
+          </div>
+          <audio preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture data-release="2026-12-11T00:00:00+01:00" data-preview="40">
+            <source src="../../naufrago.mp3" type="audio/mpeg">Tu navegador no puede reproducir este archivo de audio.
+          </audio>
+        </div>
+        </div>
+        
+      </section>
+
+      <section class="lyrics" id="letra">
+        <details>
+          <summary><span class="spanish">LETRA</span><span class="english">LYRICS</span></summary>
+          <div class="lyrics-content">
+            <p>Desorbitado en un bar.<br><span class="translation">Out of orbit in a bar.</span></p>
+            <p>No es aquí donde debía aterrizar.<br><span class="translation">This isn't where I was meant to land.</span></p>
+            <p>Surcando el espacio sideral,<br><span class="translation">Crossing the vastness of outer space,</span><br>he acabado en esta esquina, y sin radar.<br><span class="translation">I've ended up in this corner, with no radar.</span></p>
+            <p>Polvo de luna en mis bolsillos,<br><span class="translation">Moon dust in my pockets,</span><br>fragmentos de mundos que nadie ha visto.<br><span class="translation">fragments of worlds no one has seen.</span></p>
+            <p>Con todo y esto, solo y sin abrigo,<br><span class="translation">And even so, alone and without a coat,</span><br>este frío polar con mis sueños ha podido.<br><span class="translation">this polar cold has overcome my dreams.</span></p>
+            <p>Quizás nada viva y nada muera.<br><span class="translation">Perhaps nothing lives and nothing dies.</span><br>Quizás no haya nada más allá.<br><span class="translation">Perhaps there is nothing beyond.</span><br>¿Y si al final de la escalera la niebla se va?<br><span class="translation">What if the mist clears at the top of the stairs?</span></p>
+            <p>Desventurado, sin hogar.<br><span class="translation">Unfortunate, without a home.</span><br>No hay energía para despegar.<br><span class="translation">There's no energy left to take off.</span></p>
+            <p>No encuentro vida en el más acá.<br><span class="translation">I can't find life on this side of here.</span><br>En este planeta no soy capaz de brillar.<br><span class="translation">On this planet, I can't seem to shine.</span></p>
+            <p>Quizás nada viva y nada muera.<br><span class="translation">Perhaps nothing lives and nothing dies.</span><br>Quizás no haya nada más allá.<br><span class="translation">Perhaps there is nothing beyond.</span><br>¿Y si al final de la escalera la niebla se va?<br><span class="translation">What if the mist clears at the top of the stairs?</span><br>Y la hierba sea más verde al otro lado de la ladera.<br><span class="translation">And the grass is greener on the other side of the hill.</span><br>¿Y si al final no hay nada fuera de esta pecera emocional?<br><span class="translation">What if, in the end, there's nothing outside this emotional fishbowl?</span></p>
+            <p>Buscando auxilio en soledad,<br><span class="translation">Searching for help in solitude,</span><br>señales lanzadas al vacío estelar,<br><span class="translation">signals sent into the stellar void,</span><br>quizás la respuesta no llegue jamás.<br><span class="translation">perhaps the answer will never come.</span><br>y tu amor sea el único lugar que quiera habitar.<br><span class="translation">and your love is the only place I want to inhabit.</span></p>
+            <p>Quizás nada viva y nada muera.<br><span class="translation">Perhaps nothing lives and nothing dies.</span><br>Quizás no haya nada más allá.<br><span class="translation">Perhaps there is nothing beyond.</span><br>¿Y si al final de la escalera la niebla se va?<br><span class="translation">What if the mist clears at the top of the stairs?</span><br>Y la hierba sea más verde al otro lado de la ladera.<br><span class="translation">And the grass is greener on the other side of the hill.</span><br>¿Y si al final no hay nada fuera de esta pecera emocional?<br><span class="translation">What if, in the end, there's nothing outside this emotional fishbowl?</span></p>
+            <p>Quizás nada viva y nada muera.<br><span class="translation">Perhaps nothing lives and nothing dies.</span><br>Quizás no haya nada más acá.<br><span class="translation">Perhaps there is nothing more on this side.</span><br>¿Y si al final de la escalera la niebla se va?<br><span class="translation">What if the mist clears at the top of the stairs?</span><br>Y la hierba sea más verde al otro lado de la ladera.<br><span class="translation">And the grass is greener on the other side of the hill.</span><br>¿Y si al final no hay nada fuera? ¿Y qué más da?<br><span class="translation">What if there's nothing outside after all? What does it matter?</span></p>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <div class="english">
+      <a class="back" href="../">← Back to the notebook</a>
+      <section class="story-top">
+        <img class="cover" src="../../naufrago.jpg" alt="Illustration for Náufrago Estelar">
+        <div class="story-heading">
+          <p class="eyebrow">ATENAS · NOTEBOOK 2027 · PAGE 03</p>
+          <h1>Náufrago Estelar</h1>
+          <p class="dek">Keeping up with everything while your inner world quietly falls apart</p>
+          <div class="rule"></div>
+        </div>
+      </section>
+            <article class="article">
+        <p>Some journeys end a long way from where we meant to arrive. Sometimes all it takes is a wrong turn, a lost bearing, to find ourselves stranded in an ordinary corner, beneath the tired lights of a bar.</p>
+        <p>The traveller in this story has come from very far away. There is moon dust in his pockets and fragments of worlds no one has ever seen. Yet there is nothing heroic about his arrival. He is alone, without shelter and without the energy to take off again. Space is behind him, and ahead lies only a planet where he cannot seem to feel at home.</p>
+        <p>Perhaps that is why he begins to wonder what lies beyond. Whether there is something more than what we know, whether the mist will clear at the top of the stairs, or whether the grass really is greener on the other side of the hill. Or whether, after all that searching, there is nothing outside the emotional fishbowl we live in.</p>
+        <p>The song plays with the distance between the vastness of the universe and the small inner world in which we sometimes find ourselves trapped. The castaway seems to come from the stars, but his disorientation is deeply human. He cannot find a signal, does not know where to land, and sends messages into the void without knowing whether anyone will ever receive them.</p>
+        <p>Then a possibility appears, much simpler than all the answers he has been searching for: perhaps he does not need to find another planet, escape the fishbowl or discover what lies at the top of the stairs. Perhaps the only place he wants to stay is beside someone.</p>
+        <p>Amid all the questions about life, death and whatever may lie beyond, love appears as a kind of home. Not as a final answer, but as that small, tangible place one longs to return to when everything else feels unfamiliar.</p>
+        <p>“Náufrago Estelar” is about feeling out of orbit, finding no place in the world in front of us and searching for a signal in the middle of loneliness. But it leaves one question open: what if the thing we have been searching for so far away was actually much closer?</p>
+        <p class="emphasis">Perhaps the answer will never come.</p>
+        <p class="final-line">And your love is the only place I want to inhabit.</p>
+      </article>
+      <section class="listen">
+        <p class="listen-label">LISTEN TO THE SONG</p>
+        <div class="release-notes">
+          <p class="release-note" data-release-note>FULL SONG AVAILABLE FROM DECEMBER 11</p>
+        </div>
+        <div class="audio-player" data-audio-player>
+          <button class="audio-play" type="button" aria-label="Play"><span class="play-symbol" aria-hidden="true">▶</span></button>
+          <div class="audio-track">
+            <div class="audio-progress" role="slider" aria-label="Playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"></div>
+            <div class="audio-times"><span class="audio-current">0:00</span><span class="audio-duration">0:00</span></div>
+          </div>
+          <audio preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture>
+            <source src="../../naufrago.mp3" type="audio/mpeg">Your browser cannot play this audio file.
+          </audio>
+        </div>
+        
+      </section>
+
+      <section class="lyrics" id="lyrics">
+        <details>
+          <summary>LYRICS</summary>
+          <div class="lyrics-content">
+            <p>Out of orbit in a bar.<br><span class="translation">Desorbitado en un bar.</span></p>
+            <p>This isn't where I was meant to land.<br><span class="translation">No es aquí donde debía aterrizar.</span></p>
+            <p>Crossing the vastness of outer space,<br><span class="translation">Surcando el espacio sideral,</span><br>I've ended up in this corner, with no radar.<br><span class="translation">he acabado en esta esquina, y sin radar.</span></p>
+            <p>Moon dust in my pockets,<br><span class="translation">Polvo de luna en mis bolsillos,</span><br>fragments of worlds no one has seen.<br><span class="translation">fragmentos de mundos que nadie ha visto.</span></p>
+            <p>And even so, alone and without a coat,<br><span class="translation">Con todo y esto, solo y sin abrigo,</span><br>this polar cold has overcome my dreams.<br><span class="translation">este frío polar con mis sueños ha podido.</span></p>
+            <p>Perhaps nothing lives and nothing dies.<br><span class="translation">Quizás nada viva y nada muera.</span><br>Perhaps there is nothing beyond.<br><span class="translation">Quizás no haya nada más allá.</span><br>What if the mist clears at the top of the stairs?<br><span class="translation">¿Y si al final de la escalera la niebla se va?</span></p>
+            <p>Unfortunate, without a home.<br><span class="translation">Desventurado, sin hogar.</span><br>There's no energy left to take off.<br><span class="translation">No hay energía para despegar.</span></p>
+            <p>I can't find life on this side of here.<br><span class="translation">No encuentro vida en el más acá.</span><br>On this planet, I can't seem to shine.<br><span class="translation">En este planeta no soy capaz de brillar.</span></p>
+            <p>Perhaps nothing lives and nothing dies.<br><span class="translation">Quizás nada viva y nada muera.</span><br>Perhaps there is nothing beyond.<br><span class="translation">Quizás no haya nada más allá.</span><br>What if the mist clears at the top of the stairs?<br><span class="translation">¿Y si al final de la escalera la niebla se va?</span><br>And the grass is greener on the other side of the hill.<br><span class="translation">Y la hierba sea más verde al otro lado de la ladera.</span><br>What if, in the end, there's nothing outside this emotional fishbowl?<br><span class="translation">¿Y si al final no hay nada fuera de esta pecera emocional?</span></p>
+            <p>Searching for help in solitude,<br><span class="translation">Buscando auxilio en soledad,</span><br>signals sent into the stellar void,<br><span class="translation">señales lanzadas al vacío estelar,</span><br>perhaps the answer will never come.<br><span class="translation">quizás la respuesta no llegue jamás.</span><br>and your love is the only place I want to inhabit.<br><span class="translation">y tu amor sea el único lugar que quiera habitar.</span></p>
+            <p>Perhaps nothing lives and nothing dies.<br><span class="translation">Quizás nada viva y nada muera.</span><br>Perhaps there is nothing beyond.<br><span class="translation">Quizás no haya nada más allá.</span><br>What if the mist clears at the top of the stairs?<br><span class="translation">¿Y si al final de la escalera la niebla se va?</span><br>And the grass is greener on the other side of the hill.<br><span class="translation">Y la hierba sea más verde al otro lado de la ladera.</span><br>What if, in the end, there's nothing outside this emotional fishbowl?<br><span class="translation">¿Y si al final no hay nada fuera de esta pecera emocional?</span></p>
+            <p>Perhaps nothing lives and nothing dies.<br><span class="translation">Quizás nada viva y nada muera.</span><br>Perhaps there's nothing more on this side.<br><span class="translation">Quizás no haya nada más acá.</span><br>What if the mist clears at the top of the stairs?<br><span class="translation">¿Y si al final de la escalera la niebla se va?</span><br>And the grass is greener on the other side of the hill.<br><span class="translation">Y la hierba sea más verde al otro lado de la ladera.</span><br>What if there's nothing outside after all? What does it matter?<br><span class="translation">¿Y si al final no hay nada fuera? ¿Y qué más da?</span></p>
+          </div>
+        </details>
+      </section>
+    </div>
+    </div>
+  </main>
+
+  <footer>
+    <span class="spanish footer-note">Imágenes generadas por estupidez humana.</span>
+    <span class="english footer-note">Images generated by human stupidity.</span>
+    <span class="spanish">© 2026 Atenas. Todos los derechos reservados.</span>
+    <span class="english">© 2026 Atenas. All rights reserved.</span>
+  </footer>
+
+  <script>
+    function toggleLanguage() {
+      const english = document.body.classList.toggle("lang-en");
+      document.documentElement.lang = english ? "en" : "es";
+      document.querySelector(".language").textContent = english ? "ESPAÑOL" : "ENGLISH";
+    }
+  </script>
+<script>
+(() => {
+  document.querySelectorAll("[data-audio-player]").forEach(player => {
+    const audio=player.querySelector("audio"), button=player.querySelector(".audio-play");
+    const symbol=player.querySelector(".play-symbol"), progress=player.querySelector(".audio-progress");
+    const current=player.querySelector(".audio-current"), duration=player.querySelector(".audio-duration");
+    const format=value=>Number.isFinite(value)?Math.floor(value/60)+":"+String(Math.floor(value%60)).padStart(2,"0"):"0:00";
+    const update=()=>{
+      const pct=audio.duration?audio.currentTime/audio.duration*100:0;
+      progress.style.setProperty("--progress",pct+"%");
+      progress.setAttribute("aria-valuenow",String(Math.round(pct)));
+      current.textContent=format(audio.currentTime);
+    };
+    button.addEventListener("click",async()=>{
+      if(audio.paused){try{await audio.play();}catch(e){return;}}else audio.pause();
+    });
+    audio.addEventListener("play",()=>{symbol.textContent="";button.classList.add("is-playing");button.setAttribute("aria-label","Pausar");});
+    audio.addEventListener("pause",()=>{symbol.textContent="▶";button.classList.remove("is-playing");button.setAttribute("aria-label","Reproducir");});
+    audio.addEventListener("loadedmetadata",()=>duration.textContent=format(audio.duration));
+    audio.addEventListener("timeupdate",update);
+    audio.addEventListener("ended",update);
+    progress.addEventListener("click",event=>{
+      if(!audio.duration)return;
+      const rect=progress.getBoundingClientRect();
+      audio.currentTime=Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width))*audio.duration;
+    });
+    progress.addEventListener("keydown",event=>{
+      if(!audio.duration)return;
+      if(event.key==="ArrowRight")audio.currentTime=Math.min(audio.duration,audio.currentTime+5);
+      else if(event.key==="ArrowLeft")audio.currentTime=Math.max(0,audio.currentTime-5);
+      else return;
+      event.preventDefault();
+    });
+    player.addEventListener("contextmenu",event=>event.preventDefault());
+  });
+})();
+</script>
+
+<script>
+(() => {
+  const releaseTime = new Date("2026-12-11T00:00:00+01:00").getTime();
+  if (Date.now() >= releaseTime) document.querySelectorAll("[data-release-note]").forEach(note => note.remove());
+  document.querySelectorAll("[data-audio-player]").forEach(player => {
+    const audio=player.querySelector("audio");
+    const previewSeconds=Number(audio.dataset.preview || 40);
+    const isPreview=Date.now()<releaseTime;
+    let previewStopped=false;
+    if(isPreview){
+      audio.addEventListener("timeupdate",()=>{
+        if(audio.currentTime>=previewSeconds && !previewStopped){
+          previewStopped=true;
+          audio.pause();
+          audio.currentTime=previewSeconds;
+        }
+      });
+      audio.addEventListener("seeking",()=>{
+        if(audio.currentTime>previewSeconds) audio.currentTime=previewSeconds;
+      });
+      audio.addEventListener("loadedmetadata",()=>{
+        const duration=player.querySelector(".audio-duration");
+        if(duration) duration.textContent="0:40";
+      });
+    }
+  });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2d6ac88b5e9b4078aadd9ca715853f41"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
