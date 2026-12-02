@@ -249,7 +249,7 @@
             <div class="audio-progress" role="slider" aria-label="Playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"></div>
             <div class="audio-times"><span class="audio-current">0:00</span><span class="audio-duration">0:00</span></div>
           </div>
-          <audio preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture>
+          <audio preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture data-release="2026-12-11T00:00:00+01:00" data-preview="40">
             <source src="../../naufrago.mp3" type="audio/mpeg">Your browser cannot play this audio file.
           </audio>
         </div>
@@ -333,10 +333,15 @@
 
 <script>
 (() => {
-  const releaseTime = new Date("2026-12-11T00:00:00+01:00").getTime();
-  if (Date.now() >= releaseTime) document.querySelectorAll("[data-release-note]").forEach(note => note.remove());
+  const defaultRelease = "2026-12-11T00:00:00+01:00";
+  document.querySelectorAll("[data-release-note]").forEach(note => {
+    const audio = note.closest(".listen")?.querySelector("audio");
+    const releaseTime = new Date(audio?.dataset.release || defaultRelease).getTime();
+    if (Date.now() >= releaseTime) note.remove();
+  });
   document.querySelectorAll("[data-audio-player]").forEach(player => {
     const audio=player.querySelector("audio");
+    const releaseTime = new Date(audio.dataset.release || defaultRelease).getTime();
     const previewSeconds=Number(audio.dataset.preview || 40);
     const isPreview=Date.now()<releaseTime;
     let previewStopped=false;
