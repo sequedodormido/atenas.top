@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oh My | Cuaderno 2027 · Atenas</title>
+  <meta name="description" content="Una sátira oscura sobre el consumo, el miedo y la obstinación humana por acumular mientras el mundo se acaba.">
+  <meta name="author" content="Atenas">
+  <meta name="theme-color" content="#11100f">
+  <link rel="canonical" href="https://atenas.top/cuaderno-2027/oh-my/">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --background: #11100f;
+      --cream: #eeeae3;
+      --secondary: #bdb6ad;
+      --muted: #77716a;
+      --line: rgba(238, 234, 227, .14);
+      --copper: #bd765c;
+    }
+    html { scroll-behavior: smooth; }
+    body { min-height: 100vh; background: var(--background); color: var(--cream); font-family: 'JetBrains Mono', monospace; }
+    a { color: inherit; }
+    header {
+      width: 100%; min-height: 96px; padding: 20px 7%; display: grid;
+      grid-template-columns: auto 1fr auto; align-items: center; gap: 35px;
+      background: var(--background); border-bottom: 1px solid var(--line);
+    }
+    .brand-name { display: inline-block; padding: 9px 12px; margin: -9px -12px; color: var(--cream); font-size: 17px; font-weight: 600; letter-spacing: 3px; text-decoration: none; white-space: nowrap; }
+    .menu { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: clamp(15px, 2.5vw, 34px); }
+    .menu-item { color: var(--secondary); font-size: 10px; font-weight: 500; letter-spacing: 1.7px; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
+    .menu-item:hover, .menu-item:focus-visible { color: var(--secondary); opacity: .72; }
+    .menu-item.current { color: var(--cream); }
+    .language { background: transparent; color: var(--cream); border: 1px solid rgba(238,234,227,.32); padding: 9px 14px; font-family: inherit; font-size: 10px; letter-spacing: 1.7px; cursor: pointer; transition: opacity .25s ease; }
+    .language:hover, .language:focus-visible { color: var(--cream); border-color: rgba(238,234,227,.32); opacity: .72; }
+    main { width: min(100% - 14%, 1100px); margin: 0 auto; padding: clamp(35px, 4vw, 55px) 0 90px; }
+    .back { display: inline-block; color: var(--muted); font-size: 10px; letter-spacing: 1.5px; text-decoration: none; text-transform: uppercase; margin-bottom: 30px; }
+    .back:hover { color: var(--muted); opacity: .72; }
+    .story-top { display: grid; grid-template-columns: minmax(250px, .82fr) minmax(0, 1.18fr); align-items: center; gap: clamp(35px, 7vw, 85px); }
+    .cover { display: block; width: 100%; max-height: 620px; aspect-ratio: 4 / 5; object-fit: cover; }
+    .eyebrow { color: var(--muted); font-size: 10px; letter-spacing: 2px; line-height: 1.8; margin-bottom: 25px; }
+    h1 { max-width: 650px; color: var(--cream); font-size: clamp(30px, 4vw, 48px); font-weight: 400; letter-spacing: -1.5px; line-height: 1.16; }
+    .dek { margin-top: 28px; max-width: 540px; color: var(--secondary); font-size: clamp(14px, 1.5vw, 17px); line-height: 1.9; }
+    .article {
+      width: min(100%, 780px);
+      margin: clamp(55px, 7vw, 85px) auto 0;
+    }
+    .article p {
+      color: var(--secondary);
+      font-size: 21px;
+      line-height: 1.6;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
+    .article p + p { margin-top: 23px; }
+    .article .emphasis {
+      margin: 35px 0 0;
+      padding: 0;
+      border: 0;
+      color: var(--cream);
+      font-size: 21px;
+      line-height: 1.6;
+      text-align: justify;
+    }
+    .article .final-line {
+      margin-top: 23px;
+      color: var(--cream);
+      font-size: 21px;
+      line-height: 1.6;
+      text-align: justify;
+    }
+    .listen { margin-top: 45px; padding-top: 0; border: 0; text-align: center; }
+    .audio-player { display:flex; align-items:center; gap:17px; width:min(100%,560px); margin:0 auto 22px; }
+    .audio-play { flex:0 0 42px; width:42px; height:42px; border:1px solid var(--muted); border-radius:50%; background:transparent; color:var(--cream); cursor:pointer; display:grid; place-items:center; font-size:13px; padding:0; }
+    .audio-play:hover { border-color:var(--cream); }
+    .audio-play.is-playing .play-symbol { display:block; width:12px; height:14px; background:linear-gradient(to right, var(--cream) 0 4px, transparent 4px 8px, var(--cream) 8px 12px); }
+    .audio-track { flex:1; min-width:0; }
+    .audio-progress { height:2px; background:var(--muted); position:relative; cursor:pointer; outline:none; }
+    .audio-progress::before { content:""; display:block; width:var(--progress,0%); height:2px; background:var(--cream); }
+    .audio-progress:focus-visible { outline:1px solid var(--cream); outline-offset:5px; }
+    .audio-times { display:flex; justify-content:space-between; margin-top:8px; color:var(--muted); font-size:10px; letter-spacing:.04em; }
+    .audio-player audio { display:none; }
+    .player-row { display:flex; align-items:center; justify-content:center; gap:22px; width:min(100%,780px); margin:0 auto 22px; }
+    .release-notes { display:block; width:100%; text-align:center; }
+    .release-note { display:block; position:relative; clear:both; width:100%; color:var(--muted); font-size:9px; letter-spacing:1px; line-height:1.7; text-align:center; margin:-12px auto 16px; }
+    .listen-label { color: var(--muted); font-size: 10px; letter-spacing: 2px; margin-bottom: 23px; }
+    .listen-link { display: inline-block; padding: 14px 22px; border: 1px solid rgba(238,234,227,.4); color: var(--cream); font-size: 10px; letter-spacing: 1.8px; text-decoration: none; text-transform: uppercase; transition: opacity .25s ease; }
+    .listen-link:hover, .listen-link:focus-visible { border-color: rgba(238,234,227,.4); color: var(--cream); opacity: .72; }
+
+    .listen-actions { display:flex; justify-content:center; align-items:center; gap:12px; flex-wrap:wrap; }
+    .listen-link { margin:0; }
+    .lyrics { width:min(100%,780px); margin:42px auto 0; text-align:center; }
+    .lyrics details { border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .lyrics summary { list-style:none; cursor:pointer; padding:19px 0; color:var(--cream); font-size:10px; letter-spacing:1.8px; text-align:center; }
+    .lyrics summary::-webkit-details-marker { display:none; }
+    .lyrics summary::after { content:"＋"; color:var(--muted); margin-left:12px; }
+    .lyrics details[open] summary::after { content:"−"; }
+    .lyrics-content { padding:8px 0 30px; }
+    .lyrics-content p { color:var(--secondary); font-size:16px; line-height:1.8; margin:0 0 19px; text-align:center; }
+    .lyrics-content .translation { display:inline-block; color:var(--muted); font-size:14px; font-style:italic; }
+    @media(max-width:520px){ .lyrics-content p{font-size:15px;} .lyrics-content .translation{font-size:13px;} }
+    footer { min-height: 90px; padding: 22px 8%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; letter-spacing: 1px; text-align: center; }
+    .footer-note { color: var(--muted); font-size: 9px; letter-spacing: .3px; }
+    .english { display: none; }
+    body.lang-en .spanish { display: none !important; }
+    body.lang-en .english { display: revert; }
+    @media (max-width: 800px) {
+      header { grid-template-columns: 1fr auto; gap: 18px; padding: 19px 7% 16px; }
+      .brand-name { font-size: 16px; }
+      .menu { grid-column: 1 / -1; grid-row: 2; justify-content: center; gap: 14px 20px; }
+      .menu-item { font-size: 9px; letter-spacing: 1.3px; }
+      .language { grid-column: 2; grid-row: 1; }
+      main { width: 86%; padding-top: 35px; }
+      .back { margin-bottom: 35px; }
+      .story-top { grid-template-columns: minmax(0, 1fr); gap: 35px; }
+      .cover { width: min(100%, 420px); max-height: none; margin: 0 auto; }
+      .story-heading { max-width: 650px; }
+      .article { margin-top: 55px; }
+      .article p, .article .emphasis, .article .final-line { font-size: 20px; }
+    }
+    @media (max-width: 520px) {
+      .article p, .article .emphasis, .article .final-line { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand-name" href="../../" aria-label="Atenas, inicio">ATENAS</a>
+    <nav class="menu" aria-label="Menú principal">
+      <a class="menu-item spanish" href="../../#musica">Música</a>
+      <a class="menu-item english" href="../../#musica">Music</a>
+      <a class="menu-item spanish" href="../../#discos">Discos</a>
+      <a class="menu-item english" href="../../#discos">Records</a>
+      <a class="menu-item spanish" href="../../#actuaciones">En directo</a>
+      <a class="menu-item english" href="../../#actuaciones">Live shows</a>
+      <a class="menu-item spanish" href="../../#sobre">Sobre Atenas</a>
+      <a class="menu-item english" href="../../#sobre">About</a>
+      <a class="menu-item spanish current" href="../">Cuaderno 2027</a>
+      <a class="menu-item english current" href="../">Notebook 2027</a>
+      <a class="menu-item spanish" href="../../#contacto">Contacto</a>
+      <a class="menu-item english" href="../../#contacto">Contact</a>
+    </nav>
+    <button class="language" type="button" onclick="toggleLanguage()">ENGLISH</button>
+  </header>
+
+  <main>
+    <div class="spanish">
+<a class="back" href="../">← Volver al cuaderno</a>
+<section class="story-top"><img class="cover" src="../../ohmy.jpg" alt="Ilustración de Oh My"><div class="story-heading">
+<p class="eyebrow">ATENAS · CUADERNO 2027 · PÁGINA 04</p><h1>El fin del mundo es un negocio</h1>
+<p class="dek">Seguimos comprando y acumulando mientras el mundo se acaba</p><div class="rule"></div></div></section>
+<article class="article">
+<p>Hay canciones que no necesitan imaginar el fin del mundo: les basta con mirar alrededor. Seguimos comprando, acumulando y llenando despensas mientras el hielo se derrite y el futuro se estrecha. La catástrofe lleva tiempo anunciándose, pero hemos aprendido a convivir con ella como con cualquier otra noticia.</p>
+<p>«Oh My» mira ese paisaje con sarcasmo y humor negro. Se burla de nuestra capacidad para convertirlo todo en mercancía, incluso el miedo. Cuando el desastre parece inevitable, la respuesta no es cambiar de vida ni mirar a los demás, sino proteger lo que hemos acumulado, conseguir un arma y llenar los estantes de provisiones.</p>
+<p>La canción mezcla imágenes apocalípticas, consumismo, desigualdad y paranoia. Bajo su tono provocador aparece una pregunta incómoda: si el dinero es la raíz del mal y el miedo a la muerte es todavía peor, ¿qué queda de nosotros cuando dejamos de mirar más allá de nuestro propio refugio?</p>
+<p>La despensa se convierte en un pequeño imperio material. Las latas de comida para perros y las alubias son una solución tan absurda como reveladora: quizá no podamos salvar el mundo, pero al menos tendremos algo que comer mientras se acaba.</p>
+<p>«Oh My» es una adaptación al español de la canción de The Drones. Una sátira oscura sobre el consumo, el miedo y esa obstinación humana por seguir acumulando cosas incluso cuando ya no sabemos para qué.</p>
+<p class="emphasis">El fin del mundo es un negocio.</p>
+</article>
+<section class="listen"><p class="listen-label">ESCUCHAR LA CANCIÓN</p>
+<div class="audio-player" data-audio-player><button class="audio-play" type="button" aria-label="Reproducir"><span class="play-symbol" aria-hidden="true">▶</span></button><div class="audio-track"><div class="audio-progress" role="slider" aria-label="Progreso de reproducción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"></div><div class="audio-times"><span class="audio-current">0:00</span><span class="audio-duration">0:00</span></div></div><audio preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture><source src="../../my.mp3" type="audio/mpeg">Tu navegador no puede reproducir este archivo de audio.</audio></div>
+<div class="listen-actions"><a class="listen-link" href="https://beatclap.es/oh-my-ea3b32550ee9" target="_blank" rel="noopener noreferrer">En plataformas digitales</a></div></section>
+<section class="lyrics" id="letra"><details><summary>LETRA</summary><div class="lyrics-content">
+<p>Vaya desperdicio de comida que la gente es,<br><span class="translation">What a waste of food people are,</span><br>que no para de comprar y comprar y tener<br><span class="translation">never stopping buying and buying and having,</span><br>y solo son felices enterrando a los demás.<br><span class="translation">and only happy when burying everyone else.</span></p>
+<p>Si el deshielo está pasando, pues qué más les da<br><span class="translation">If the ice is melting, what do they care,</span><br>si el final va a llegar.<br><span class="translation">if the end is coming anyway.</span></p>
+<p>Y vaya desperdicio de comida que la gente es,<br><span class="translation">And what a waste of food people are,</span><br>siempre van diciendo a voces que un día el cielo se va a caer.<br><span class="translation">always shouting that one day the sky is going to fall.</span><br>Y ahora que ha llegado el día, pregúntate:<br><span class="translation">And now that the day has come, ask yourself:</span><br>¿Para qué quieres reducir impacto ambiental?<br><span class="translation">What’s the point of reducing your environmental impact?</span></p>
+<p>Lígate las trompas,<br><span class="translation">Get your tubes tied,</span><br>o aún mejor, suicídate.<br><span class="translation">or better still, kill yourself.</span></p>
+<p>¡Por Dios! ¿Por qué?<br><span class="translation">Oh God! Why?</span><br>Puedo oír a esos caballos en la oscuridad total.<br><span class="translation">I can hear those horses in the utter darkness.</span><br>¡Por Dios! ¿Por qué?<br><span class="translation">Oh God! Why?</span><br>Consigue tu permiso de armas.<br><span class="translation">Get your gun licence.</span><br>Veo a cuatro que cabalgan en esta noche sin final.<br><span class="translation">I see four riders in this endless night.</span></p>
+<p>Si el dinero es la raíz del mal,<br><span class="translation">If money is the root of evil,</span><br>el miedo a la muerte es peor.<br><span class="translation">the fear of death is worse.</span><br>Vivir no es ensayar<br><span class="translation">Living is not a rehearsal,</span><br>y no te escondas más, por Dios,<br><span class="translation">and stop hiding, for God's sake,</span><br>en tu imperio material y deja de juzgar.<br><span class="translation">in your material empire, and stop judging.</span></p>
+<p>Si la mitad del mundo se muere de hambre,<br><span class="translation">If half the world is starving,</span><br>¿tú en qué mitad estás?<br><span class="translation">which half are you on?</span></p>
+<p>¡Por Dios! ¿Por qué?<br><span class="translation">Oh God! Why?</span><br>Puedo oír a esos caballos en la oscuridad total.<br><span class="translation">I can hear those horses in the utter darkness.</span><br>¡Por Dios! ¿Por qué?<br><span class="translation">Oh God! Why?</span><br>Consigue tu permiso de armas.<br><span class="translation">Get your gun licence.</span><br>Veo a cuatro que cabalgan en esta noche sin final.<br><span class="translation">I see four riders in this endless night.</span></p>
+<p>Pero vaya desperdicio de comida que la gente es,<br><span class="translation">But what a waste of food people are,</span><br>no aprendas chino, no te vayas a entretener,<br><span class="translation">don't learn Chinese, don't go distracting yourself,</span><br>solo ve a por la escopeta y ponte a reponer<br><span class="translation">just go get the shotgun and start stocking up</span><br>tu despensa con alubias y comida para perros enlatada.<br><span class="translation">your pantry with beans and canned dog food.</span></p>
+<p>¡Por Dios! ¿Por qué?<br><span class="translation">Oh God! Why?</span><br>Puedo oír a los caballos en la oscuridad total.<br><span class="translation">I can hear the horses in the utter darkness.</span><br>¡Por Dios! ¿Por qué?<br><span class="translation">Oh God! Why?</span></p>
+<p>A partir de ahora, hasta que tus nietos finalmente obtengan lo que te mereces,<br><span class="translation">From now on, until your grandchildren finally get what you deserve,</span><br>voy a estar aquí contigo, aquí contigo,<br><span class="translation">I'll be here with you, here with you,</span><br>atrapado comiendo galletas de la suerte<br><span class="translation">trapped eating fortune cookies</span><br>hasta que reviente.<br><span class="translation">until I burst.</span></p>
+</div></details></section><section class="article"><p class="emphasis">Créditos</p><p>«Oh My» — canción original de The Drones.</p><p>Autores: Gareth Liddiard, Fiona Kitschin, Dan Luscombe y Mike Noga.</p><p>Adaptación al español e interpretación: ATENAS.</p></section></div>
+
+    <div class="english">
+<a class="back" href="../">← Back to the notebook</a>
+<section class="story-top"><img class="cover" src="../../ohmy.jpg" alt="Illustration for Oh My"><div class="story-heading">
+<p class="eyebrow">ATENAS · NOTEBOOK 2027 · PAGE 04</p><h1>The end of the world is big business</h1>
+<p class="dek">We keep buying and accumulating while the world comes to an end</p><div class="rule"></div></div></section>
+<article class="article">
+<p>Some songs don't need to imagine the end of the world. They only need to look around. We keep buying, accumulating and filling our cupboards while the ice melts and the future grows narrower. The catastrophe has been announced for years, but we've learned to live with it like any other news story.</p>
+<p>“Oh My” looks at this landscape with sarcasm and dark humour. It mocks our ability to turn everything into a commodity, even fear itself. When disaster seems inevitable, the answer isn't to change our ways or look out for one another. It's to protect what we've accumulated, get a gun and fill the shelves with supplies.</p>
+<p>The song brings together apocalyptic imagery, consumerism, inequality and paranoia. Beneath its provocative tone lies an uncomfortable question: if money is the root of evil and the fear of death is even worse, what is left of us when we stop looking beyond our own shelter?</p>
+<p>The pantry becomes a small material empire. Cans of dog food and beans are an absurd yet revealing solution: perhaps we can't save the world, but at least we'll have something to eat while it ends.</p>
+<p>“Oh My” is a Spanish-language adaptation of the song by The Drones. A dark satire about consumption, fear and the human insistence on accumulating things even when we no longer know what for.</p>
+<p class="emphasis">The end of the world is big business.</p>
+</article>
+<section class="listen"><p class="listen-label">LISTEN TO THE SONG</p>
+<div class="audio-player" data-audio-player><button class="audio-play" type="button" aria-label="Play"><span class="play-symbol" aria-hidden="true">▶</span></button><div class="audio-track"><div class="audio-progress" role="slider" aria-label="Playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"></div><div class="audio-times"><span class="audio-current">0:00</span><span class="audio-duration">0:00</span></div></div><audio preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture><source src="../../my.mp3" type="audio/mpeg">Your browser cannot play this audio file.</audio></div>
+<div class="listen-actions"><a class="listen-link" href="https://beatclap.es/oh-my-ea3b32550ee9" target="_blank" rel="noopener noreferrer">On digital platforms</a></div></section>
+<section class="lyrics" id="lyrics"><details><summary>LYRICS</summary><div class="lyrics-content">
+<p>What a waste of food people are,<br><span class="translation">Vaya desperdicio de comida que la gente es,</span><br>never stopping buying and buying and having,<br><span class="translation">que no para de comprar y comprar y tener</span><br>and only happy when burying everyone else.<br><span class="translation">y solo son felices enterrando a los demás.</span></p>
+<p>If the ice is melting, what do they care,<br><span class="translation">Si el deshielo está pasando, pues qué más les da</span><br>if the end is coming anyway.<br><span class="translation">si el final va a llegar.</span></p>
+<p>And what a waste of food people are,<br><span class="translation">Y vaya desperdicio de comida que la gente es,</span><br>always shouting that one day the sky is going to fall.<br><span class="translation">siempre van diciendo a voces que un día el cielo se va a caer.</span><br>And now that the day has come, ask yourself:<br><span class="translation">Y ahora que ha llegado el día, pregúntate:</span><br>What's the point of reducing your environmental impact?<br><span class="translation">¿Para qué quieres reducir impacto ambiental?</span></p>
+<p>Get your tubes tied,<br><span class="translation">Lígate las trompas,</span><br>or better still, kill yourself.<br><span class="translation">o aún mejor, suicídate.</span></p>
+<p>Oh God! Why?<br><span class="translation">¡Por Dios! ¿Por qué?</span><br>I can hear those horses in the utter darkness.<br><span class="translation">Puedo oír a esos caballos en la oscuridad total.</span><br>Oh God! Why?<br><span class="translation">¡Por Dios! ¿Por qué?</span><br>Get your gun licence.<br><span class="translation">Consigue tu permiso de armas.</span><br>I see four riders in this endless night.<br><span class="translation">Veo a cuatro que cabalgan en esta noche sin final.</span></p>
+<p>If money is the root of evil,<br><span class="translation">Si el dinero es la raíz del mal,</span><br>the fear of death is worse.<br><span class="translation">el miedo a la muerte es peor.</span><br>Living is not a rehearsal,<br><span class="translation">Vivir no es ensayar</span><br>and stop hiding, for God's sake,<br><span class="translation">y no te escondas más, por Dios,</span><br>in your material empire, and stop judging.<br><span class="translation">en tu imperio material y deja de juzgar.</span></p>
+<p>If half the world is starving,<br><span class="translation">Si la mitad del mundo se muere de hambre,</span><br>which half are you on?<br><span class="translation">¿tú en qué mitad estás?</span></p>
+<p>Oh God! Why?<br><span class="translation">¡Por Dios! ¿Por qué?</span><br>I can hear those horses in the utter darkness.<br><span class="translation">Puedo oír a esos caballos en la oscuridad total.</span><br>Oh God! Why?<br><span class="translation">¡Por Dios! ¿Por qué?</span><br>Get your gun licence.<br><span class="translation">Consigue tu permiso de armas.</span><br>I see four riders in this endless night.<br><span class="translation">Veo a cuatro que cabalgan en esta noche sin final.</span></p>
+<p>But what a waste of food people are,<br><span class="translation">Pero vaya desperdicio de comida que la gente es,</span><br>don't learn Chinese, don't go distracting yourself,<br><span class="translation">no aprendas chino, no te vayas a entretener,</span><br>just go get the shotgun and start stocking up<br><span class="translation">solo ve a por la escopeta y ponte a reponer</span><br>your pantry with beans and canned dog food.<br><span class="translation">tu despensa con alubias y comida para perros enlatada.</span></p>
+<p>Oh God! Why?<br><span class="translation">¡Por Dios! ¿Por qué?</span><br>I can hear the horses in the utter darkness.<br><span class="translation">Puedo oír a los caballos en la oscuridad total.</span><br>Oh God! Why?<br><span class="translation">¡Por Dios! ¿Por qué?</span></p>
+<p>From now on, until your grandchildren finally get what you deserve,<br><span class="translation">A partir de ahora, hasta que tus nietos finalmente obtengan lo que te mereces,</span><br>I'll be here with you, here with you,<br><span class="translation">voy a estar aquí contigo, aquí contigo,</span><br>trapped eating fortune cookies<br><span class="translation">atrapado comiendo galletas de la suerte</span><br>until I burst.<br><span class="translation">hasta que reviente.</span></p>
+</div></details></section><section class="article"><p class="emphasis">Credits</p><p>“Oh My” — original song by The Drones.</p><p>Written by Gareth Liddiard, Fiona Kitschin, Dan Luscombe and Mike Noga.</p><p>Spanish adaptation and performance: ATENAS.</p></section></div>
+  </main>
+
+  <footer>
+    <span class="spanish footer-note">Imágenes generadas por estupidez humana.</span>
+    <span class="english footer-note">Images generated by human stupidity.</span>
+    <span class="spanish">© 2026 Atenas. Todos los derechos reservados.</span>
+    <span class="english">© 2026 Atenas. All rights reserved.</span>
+  </footer>
+
+  <script>
+    function toggleLanguage() {
+      const english = document.body.classList.toggle("lang-en");
+      document.documentElement.lang = english ? "en" : "es";
+      document.querySelector(".language").textContent = english ? "ESPAÑOL" : "ENGLISH";
+    }
+  </script>
+<script>
+(() => {
+  document.querySelectorAll("[data-audio-player]").forEach(player => {
+    const audio=player.querySelector("audio"), button=player.querySelector(".audio-play");
+    const symbol=player.querySelector(".play-symbol"), progress=player.querySelector(".audio-progress");
+    const current=player.querySelector(".audio-current"), duration=player.querySelector(".audio-duration");
+    const format=value=>Number.isFinite(value)?Math.floor(value/60)+":"+String(Math.floor(value%60)).padStart(2,"0"):"0:00";
+    const update=()=>{
+      const pct=audio.duration?audio.currentTime/audio.duration*100:0;
+      progress.style.setProperty("--progress",pct+"%");
+      progress.setAttribute("aria-valuenow",String(Math.round(pct)));
+      current.textContent=format(audio.currentTime);
+    };
+    button.addEventListener("click",async()=>{
+      if(audio.paused){try{await audio.play();}catch(e){return;}}else audio.pause();
+    });
+    audio.addEventListener("play",()=>{symbol.textContent="";button.classList.add("is-playing");button.setAttribute("aria-label","Pausar");});
+    audio.addEventListener("pause",()=>{symbol.textContent="▶";button.classList.remove("is-playing");button.setAttribute("aria-label","Reproducir");});
+    audio.addEventListener("loadedmetadata",()=>duration.textContent=format(audio.duration));
+    audio.addEventListener("timeupdate",update);
+    audio.addEventListener("ended",update);
+    progress.addEventListener("click",event=>{
+      if(!audio.duration)return;
+      const rect=progress.getBoundingClientRect();
+      audio.currentTime=Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width))*audio.duration;
+    });
+    progress.addEventListener("keydown",event=>{
+      if(!audio.duration)return;
+      if(event.key==="ArrowRight")audio.currentTime=Math.min(audio.duration,audio.currentTime+5);
+      else if(event.key==="ArrowLeft")audio.currentTime=Math.max(0,audio.currentTime-5);
+      else return;
+      event.preventDefault();
+    });
+    player.addEventListener("contextmenu",event=>event.preventDefault());
+  });
+})();
+</script>
+
+<script>
+(() => {
+  const defaultRelease = "2026-12-11T00:00:00+01:00";
+  document.querySelectorAll("[data-release-note]").forEach(note => {
+    const audio = note.closest(".listen")?.querySelector("audio");
+    const releaseTime = new Date(audio?.dataset.release || defaultRelease).getTime();
+    if (Date.now() >= releaseTime) note.remove();
+  });
+  document.querySelectorAll("[data-audio-player]").forEach(player => {
+    const audio=player.querySelector("audio");
+    const releaseTime = new Date(audio.dataset.release || defaultRelease).getTime();
+    const previewSeconds=Number(audio.dataset.preview || 40);
+    const isPreview=Date.now()<releaseTime;
+    if(isPreview){
+      const enforcePreviewLimit=()=>{
+        if(audio.currentTime>=previewSeconds){
+          audio.pause();
+          audio.currentTime=previewSeconds;
+        }
+      };
+      audio.addEventListener("timeupdate",enforcePreviewLimit);
+      audio.addEventListener("seeking",()=>{
+        if(audio.currentTime>previewSeconds) audio.currentTime=previewSeconds;
+      });
+      audio.addEventListener("play",enforcePreviewLimit);
+      audio.addEventListener("loadedmetadata",()=>{
+        const duration=player.querySelector(".audio-duration");
+        if(duration) duration.textContent="0:40";
+      });
+    }
+  });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2d6ac88b5e9b4078aadd9ca715853f41"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
